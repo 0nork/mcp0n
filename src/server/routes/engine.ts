@@ -15,8 +15,13 @@ import {
   trackEngagement,
 } from '../core/engine';
 import type { ContentItem, DashboardResponse } from '../../shared/types';
+import { requireModerator } from '../core/moderator';
 
 export const engine = new Hono();
+
+// Every engine route — read or write — is for moderators of this subreddit.
+// Registered first so any route added below is covered as well.
+engine.use('*', requireModerator);
 
 // ─── Dashboard ─────────────────────────────────────────────────────
 
